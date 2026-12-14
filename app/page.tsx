@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Reveal } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -110,7 +111,7 @@ export default function Home() {
         <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/30">
           <div className="container px-4 md:px-6">
             <div className="grid gap-10 lg:grid-cols-[1fr_400px] lg:gap-12">
-              <div className="flex flex-col justify-center space-y-6">
+              <Reveal direction="left" className="flex flex-col justify-center space-y-6">
                 <div className="space-y-4">
                   <p className="font-semibold text-primary">Systems Engineer | Development, DevOps & Full-Stack Director</p>
                   <h1 className="text-4xl font-bold tracking-tight sm:text-5xl xl:text-6xl glow-text text-primary">
@@ -132,8 +133,8 @@ export default function Home() {
                     </Link>
                   </Button>
                 </div>
-              </div>
-              <div className="flex items-center justify-center">
+              </Reveal>
+              <Reveal direction="zoom" delay={120} className="flex items-center justify-center">
                 <div className="rounded-full p-1.5 glow-border">
                   <Image
                     src="/profile.jpeg"
@@ -144,7 +145,7 @@ export default function Home() {
                     className="aspect-square rounded-full object-cover object-top"
                   />
                 </div>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -152,30 +153,35 @@ export default function Home() {
         <section id="about" className="w-full py-12 md:py-24">
           <div className="container px-4 md:px-6">
             <div className="mx-auto max-w-4xl">
-              <h2 className="section-title">Professional Profile</h2>
-              <p className="text-center text-lg leading-8 text-muted-foreground">
+              <Reveal direction="down">
+                <h2 className="section-title">Professional Profile</h2>
+              </Reveal>
+              <Reveal direction="up" delay={100}>
+                <p className="text-center text-lg leading-8 text-muted-foreground">
                 Systems Engineer with more than three years of professional and academic experience
                 developing with React, as well as experience delivering IoT solutions. Skilled in system
                 analysis, relational database modeling and normalization, backend and frontend development
                 with Python, JavaScript, React, React Native, and Node.js, Docker and CapRover deployments,
                 AWS and Vultr infrastructure, Linux administration, and ethical hacking. Focused on
                 operational stability, delivery quality, and technical decision-making.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                </p>
+              </Reveal>
+              <Reveal direction="zoom" delay={180} className="mt-8 flex flex-wrap justify-center gap-3">
                 <span className="rounded-full border border-primary/30 px-4 py-2 text-sm">Spanish - Native</span>
                 <span className="rounded-full border border-primary/30 px-4 py-2 text-sm">English - B2</span>
                 <span className="rounded-full border border-primary/30 px-4 py-2 text-sm">Monteria, Colombia</span>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section id="skills" className="w-full py-12 md:py-24 bg-muted/30">
           <div className="container px-4 md:px-6">
-            <h2 className="section-title">Technical Skills</h2>
+            <Reveal direction="down"><h2 className="section-title">Technical Skills</h2></Reveal>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {skills.map((group) => (
-                <Card key={group.title} className="border-primary/20 bg-background/60">
+              {skills.map((group, index) => (
+                <Reveal key={group.title} direction="up" delay={index * 90}>
+                <Card className="border-primary/20 bg-background/60 h-full">
                   <CardContent className="p-6">
                     <h3 className="mb-4 text-lg font-semibold text-primary">{group.title}</h3>
                     <div className="flex flex-wrap gap-2">
@@ -187,6 +193,7 @@ export default function Home() {
                     </div>
                   </CardContent>
                 </Card>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -194,10 +201,11 @@ export default function Home() {
 
         <section id="portfolio" className="w-full py-12 md:py-24">
           <div className="container px-4 md:px-6">
-            <h2 className="section-title">Featured Projects</h2>
+            <Reveal direction="down"><h2 className="section-title">Featured Projects</h2></Reveal>
             <div className="grid gap-6 md:grid-cols-2">
-              {projects.map((project) => (
-                <Card key={project.title} className="border-primary/20 bg-background/60 hover:glow-border transition-all">
+              {projects.map((project, index) => (
+                <Reveal key={project.title} direction={index % 2 === 0 ? "left" : "right"} delay={index * 80}>
+                <Card className="border-primary/20 bg-background/60 hover:glow-border transition-all h-full">
                   <CardContent className="p-6">
                     <div className="mb-3 flex items-start justify-between gap-4">
                       <h3 className="text-xl font-bold text-primary">{project.title}</h3>
@@ -221,6 +229,7 @@ export default function Home() {
                     )}
                   </CardContent>
                 </Card>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -228,10 +237,11 @@ export default function Home() {
 
         <section id="experience" className="w-full py-12 md:py-24 bg-muted/30">
           <div className="container px-4 md:px-6">
-            <h2 className="section-title">Professional Experience</h2>
+            <Reveal direction="down"><h2 className="section-title">Professional Experience</h2></Reveal>
             <div className="mx-auto grid max-w-5xl gap-6">
-              {experience.map((job) => (
-                <Card key={job.company} className="border-primary/20 bg-background/60">
+              {experience.map((job, index) => (
+                <Reveal key={job.company} direction={index % 2 === 0 ? "right" : "left"} delay={index * 100}>
+                <Card className="border-primary/20 bg-background/60">
                   <CardContent className="p-6 md:p-8">
                     <div className="flex flex-col justify-between gap-2 md:flex-row">
                       <div>
@@ -251,6 +261,7 @@ export default function Home() {
                     </ul>
                   </CardContent>
                 </Card>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -258,8 +269,9 @@ export default function Home() {
 
         <section id="education" className="w-full py-12 md:py-24">
           <div className="container px-4 md:px-6">
-            <h2 className="section-title">Education</h2>
+            <Reveal direction="down"><h2 className="section-title">Education</h2></Reveal>
             <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+              <Reveal direction="left">
               <Card className="border-primary/20 bg-background/60">
                 <CardContent className="p-6">
                   <p className="text-sm font-medium text-primary">May 2022</p>
@@ -267,6 +279,8 @@ export default function Home() {
                   <p className="mt-1 text-muted-foreground">University of Cordoba - Monteria, Colombia</p>
                 </CardContent>
               </Card>
+              </Reveal>
+              <Reveal direction="right" delay={100}>
               <Card className="border-primary/20 bg-background/60">
                 <CardContent className="p-6">
                   <p className="text-sm font-medium text-primary">December 2015</p>
@@ -274,14 +288,15 @@ export default function Home() {
                   <p className="mt-1 text-muted-foreground">Comfacor "Jaime Exbrayat" - Monteria, Colombia</p>
                 </CardContent>
               </Card>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section id="contact" className="w-full py-12 md:py-24 bg-muted/30">
           <div className="container px-4 md:px-6">
-            <h2 className="section-title">Contact</h2>
-            <div className="mx-auto grid max-w-3xl gap-4 md:grid-cols-3">
+            <Reveal direction="down"><h2 className="section-title">Contact</h2></Reveal>
+            <Reveal direction="zoom" delay={100} className="mx-auto grid max-w-3xl gap-4 md:grid-cols-3">
               <Link href="mailto:moralesmauro06@gmail.com" className="rounded-lg border border-primary/20 p-5 text-center transition-colors hover:border-primary/60 hover:bg-primary/5">
                 <Mail className="mx-auto mb-3 h-6 w-6 text-primary" />
                 <span className="block font-medium">Email</span>
@@ -297,8 +312,8 @@ export default function Home() {
                 <span className="block font-medium">Location</span>
                 <span className="mt-1 block text-sm text-muted-foreground">Monteria, Colombia</span>
               </div>
-            </div>
-            <div className="mt-6 flex justify-center gap-3">
+            </Reveal>
+            <Reveal direction="up" delay={180} className="mt-6 flex justify-center gap-3">
               <Button variant="outline" className="border-primary/50" asChild>
                 <Link href="https://github.com/MawroM" target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-4 w-4" /> GitHub
@@ -309,7 +324,7 @@ export default function Home() {
                   <Download className="mr-2 h-4 w-4" /> Download PDF
                 </Link>
               </Button>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>
