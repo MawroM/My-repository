@@ -67,6 +67,23 @@ const projects = [
     period: "2024 - 2025",
     demoLink: "https://sfisas.com",
   },
+  {
+    title: "Romantic Advent Calendar",
+    description:
+      "An interactive romantic advent calendar created as a personal web experience. The project includes an engaging daily surprise experience and a custom design for sharing special moments.",
+    technologies: "Web Development, Interactive UI, Vercel",
+    period: "Personal Project",
+    demoLink: "https://calendario-web-melissa.vercel.app/",
+    repoLink: "https://github.com/MawroM/calendario-web-romantico",
+  },
+  {
+    title: "React Pokedex",
+    description:
+      "A responsive Pokedex application developed with React. It provides an interactive interface for browsing Pokemon and exploring their details.",
+    technologies: "React, JavaScript, REST API",
+    period: "Personal Project",
+    repoLink: "https://github.com/MawroM/Pokedex-react",
+  },
 ]
 
 export default function Home() {
@@ -188,10 +205,19 @@ export default function Home() {
                     </div>
                     <p className="leading-7 text-muted-foreground">{project.description}</p>
                     <p className="mt-4 text-sm font-medium text-primary/80">{project.technologies}</p>
-                    {project.demoLink && (
-                      <Button variant="outline" size="sm" className="mt-5 border-primary/30" asChild>
-                        <Link href={project.demoLink} target="_blank" rel="noopener noreferrer">Visit website</Link>
-                      </Button>
+                    {(project.demoLink || project.repoLink) && (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.demoLink && (
+                          <Button variant="outline" size="sm" className="border-primary/30" asChild>
+                            <Link href={project.demoLink} target="_blank" rel="noopener noreferrer">Visit website</Link>
+                          </Button>
+                        )}
+                        {project.repoLink && (
+                          <Button variant="outline" size="sm" className="border-primary/30" asChild>
+                            <Link href={project.repoLink} target="_blank" rel="noopener noreferrer">View repository</Link>
+                          </Button>
+                        )}
+                      </div>
                     )}
                   </CardContent>
                 </Card>
