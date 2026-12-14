@@ -129,6 +129,10 @@
   transform: scale(0.94);
 }
 
+.reveal-zoom-out {
+  transform: scale(1.08);
+}
+
 .reveal-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);

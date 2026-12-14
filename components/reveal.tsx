@@ -9,6 +9,8 @@ type RevealProps = {
   delay?: number
 }
 
+type RevealDirection = "up" | "down" | "left" | "right" | "zoom" | "zoom-out"
+
 export function Reveal({
   children,
   className = "",
@@ -17,6 +19,7 @@ export function Reveal({
 }: RevealProps) {
   const elementRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
+  const [activeDirection, setActiveDirection] = useState<RevealDirection>(direction)
 
   useEffect(() => {
     const element = elementRef.current
@@ -31,20 +34,42 @@ export function Reveal({
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true)
-          observer.unobserve(element)
+        } else {
+          setVisible(false)
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     )
 
     observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
+    let previousScrollY = window.scrollY
+    const opposite: Record<NonNullable<RevealProps["direction"]>, RevealDirection> = {
+      up: "down",
+      down: "up",
+      left: "right",
+      right: "left",
+      zoom: "zoom-out",
+    }
+
+    const updateScrollDirection = () => {
+      const currentScrollY = window.scrollY
+      if (Math.abs(currentScrollY - previousScrollY) > 2) {
+        setActiveDirection(currentScrollY > previousScrollY ? direction : opposite[direction])
+        previousScrollY = currentScrollY
+      }
+    }
+
+    window.addEventListener("scroll", updateScrollDirection, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", updateScrollDirection)
+    }
+  }, [direction])
 
   return (
     <div
       ref={elementRef}
-      className={`reveal reveal-${direction}${visible ? " reveal-visible" : ""} ${className}`}
+      className={`reveal reveal-${activeDirection}${visible ? " reveal-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
